@@ -1,1 +1,585 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131d">
+<title>CloudPhone</title>
+
+<style>
+:root {
+  --bg:#10131d;
+  --panel:#191e2b;
+  --panel2:#202738;
+  --text:#f4f6fb;
+  --muted:#929bad;
+  --blue:#6488ff;
+  --green:#38ce91;
+  --red:#fa6879;
+  --border:#2a3345;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+
+button,input {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.app {
+  max-width:1150px;
+  margin:auto;
+  padding:20px;
+}
+
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 0 22px;
+  border-bottom:1px solid var(--border);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.logo {
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:var(--blue);
+}
+
+.profile {
+  background:var(--panel);
+  padding:10px 14px;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+
+.welcome {
+  margin:28px 0;
+}
+
+.welcome h1 {
+  font-size:27px;
+  margin:0 0 8px;
+}
+
+.muted {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:22px 0;
+}
+
+.stat,.panel,.phone {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+}
+
+.stat strong {
+  display:block;
+  font-size:26px;
+  margin:9px 0;
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.section-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:30px 0 15px;
+}
+
+.section-head h2 {
+  font-size:19px;
+  margin:0;
+}
+
+.primary {
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:12px 17px;
+  border-radius:10px;
+  font-weight:bold;
+}
+
+.secondary {
+  background:var(--panel2);
+  color:white;
+  border:1px solid var(--border);
+  padding:10px 13px;
+  border-radius:9px;
+}
+
+.danger {
+  background:#542733;
+  color:#ff9ba7;
+  border:0;
+  padding:10px 13px;
+  border-radius:9px;
+}
+
+.phone-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+
+.phone-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.phone-icon {
+  width:46px;
+  height:46px;
+  background:#29365b;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:23px;
+}
+
+.status {
+  font-size:12px;
+  color:var(--green);
+}
+
+.status.off {
+  color:var(--muted);
+}
+
+.phone h3 {
+  margin:17px 0 7px;
+  font-size:17px;
+}
+
+.phone-actions {
+  display:flex;
+  gap:8px;
+  margin-top:17px;
+  flex-wrap:wrap;
+}
+
+.phone-actions button {
+  flex:1;
+}
+
+.empty {
+  grid-column:1/-1;
+  text-align:center;
+  padding:40px 15px;
+  border:1px dashed var(--border);
+  border-radius:15px;
+  color:var(--muted);
+}
+
+.modal-bg {
+  position:fixed;
+  inset:0;
+  background:#000b;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:5;
+}
+
+.modal {
+  width:100%;
+  max-width:390px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:23px;
+}
+
+.modal input {
+  width:100%;
+  background:var(--bg);
+  border:1px solid var(--border);
+  padding:13px;
+  border-radius:9px;
+  color:white;
+  margin:12px 0;
+}
+
+.modal-buttons {
+  display:flex;
+  gap:9px;
+  margin-top:12px;
+}
+
+.modal-buttons button {
+  flex:1;
+}
+
+.notice {
+  background:#253451;
+  border:1px solid #40547c;
+  padding:12px;
+  border-radius:10px;
+  color:#c9d7ff;
+  font-size:13px;
+  line-height:1.5;
+  margin-top:20px;
+}
+
+footer {
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+  padding:35px 0 15px;
+}
+
+@media(max-width:600px) {
+  .app {
+    padding:15px;
+  }
+
+  .stats {
+    gap:8px;
+  }
+
+  .stat {
+    padding:12px;
+  }
+
+  .stat strong {
+    font-size:21px;
+  }
+
+  .phone-grid {
+    grid-template-columns:1fr;
+  }
+
+  .welcome h1 {
+    font-size:24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+  <div class="brand">
+    <div class="logo">☁</div>
+    CloudPhone
+  </div>
+  <div class="profile">👤 Guest</div>
+</header>
+
+<section class="welcome">
+  <div class="muted">CLOUD PHONE CONTROL CENTER</div>
+  <h1>Welcome to CloudPhone</h1>
+  <div class="muted">
+    Manage your virtual phone sessions.
+  </div>
+</section>
+
+<section class="stats">
+
+  <div class="stat">
+    <span>Total phones</span>
+    <strong id="total">0</strong>
+  </div>
+
+  <div class="stat">
+    <span>Running</span>
+    <strong id="running">0</strong>
+  </div>
+
+  <div class="stat">
+    <span>Stopped</span>
+    <strong id="stopped">0</strong>
+  </div>
+
+</section>
+
+<div class="section-head">
+  <h2>My cloud phones</h2>
+  <button class="primary" onclick="openModal()">
+    + Create phone
+  </button>
+</div>
+
+<div class="phone-grid" id="phones"></div>
+
+<div class="notice">
+  <strong>Prototype notice</strong><br>
+  These are simulated phone sessions. No real Android operating
+  system is running yet. Real cloud devices will be connected
+  in a future version.
+</div>
+
+<footer>
+  CloudPhone © 2026 · Virtual device management
+</footer>
+
+</div>
+
+<div class="modal-bg" id="modal">
+
+  <div class="modal">
+
+    <h2>Create a phone</h2>
+
+    <p class="muted">
+      Choose a name for your virtual phone.
+    </p>
+
+    <input
+      id="phoneName"
+      maxlength="25"
+      placeholder="Example: My Android Phone"
+    >
+
+    <div class="modal-buttons">
+
+      <button class="secondary" onclick="closeModal()">
+        Cancel
+      </button>
+
+      <button class="primary" onclick="createPhone()">
+        Create
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const KEY = "cloudphone_demo_v1";
+
+let phones = [];
+
+try {
+  phones = JSON.parse(
+    localStorage.getItem(KEY) || "[]"
+  );
+
+  if (!Array.isArray(phones)) {
+    phones = [];
+  }
+
+} catch {
+  phones = [];
+}
+
+function save() {
+  localStorage.setItem(
+    KEY,
+    JSON.stringify(phones)
+  );
+
+  render();
+}
+
+function render() {
+
+  const running = phones.filter(
+    p => p.running
+  ).length;
+
+  document.getElementById("total").textContent =
+    phones.length;
+
+  document.getElementById("running").textContent =
+    running;
+
+  document.getElementById("stopped").textContent =
+    phones.length - running;
+
+  const container =
+    document.getElementById("phones");
+
+  container.innerHTML = "";
+
+  if (!phones.length) {
+
+    container.innerHTML =
+      '<div class="empty">📱<h3>No phones yet</h3>' +
+      '<p>Create your first virtual phone to get started.</p></div>';
+
+    return;
+  }
+
+  phones.forEach(phone => {
+
+    const card = document.createElement("div");
+    card.className = "phone";
+
+    const top = document.createElement("div");
+    top.className = "phone-top";
+
+    const icon = document.createElement("div");
+    icon.className = "phone-icon";
+    icon.textContent = "📱";
+
+    const status = document.createElement("span");
+
+    status.className =
+      "status" + (phone.running ? "" : " off");
+
+    status.textContent =
+      phone.running ? "● Running" : "● Stopped";
+
+    top.append(icon,status);
+
+    const name = document.createElement("h3");
+    name.textContent = phone.name;
+
+    const details = document.createElement("p");
+    details.className = "muted";
+    details.textContent =
+      "Android virtual device · Demo";
+
+    const actions = document.createElement("div");
+    actions.className = "phone-actions";
+
+    const toggle = document.createElement("button");
+
+    toggle.className = "secondary";
+
+    toggle.textContent =
+      phone.running ? "Stop" : "Start";
+
+    toggle.onclick = () => {
+
+      phone.running = !phone.running;
+
+      save();
+    };
+
+    const remove = document.createElement("button");
+
+    remove.className = "danger";
+    remove.textContent = "Delete";
+
+    remove.onclick = () => {
+
+      if (confirm("Delete this demo phone?")) {
+
+        phones = phones.filter(
+          p => p.id !== phone.id
+        );
+
+        save();
+      }
+    };
+
+    actions.append(toggle,remove);
+
+    card.append(
+      top,
+      name,
+      details,
+      actions
+    );
+
+    container.append(card);
+
+  });
+}
+
+function openModal() {
+
+  document.getElementById("modal").style.display =
+    "flex";
+
+  document.getElementById("phoneName").focus();
+}
+
+function closeModal() {
+
+  document.getElementById("modal").style.display =
+    "none";
+}
+
+function createPhone() {
+
+  const input =
+    document.getElementById("phoneName");
+
+  const name = input.value.trim();
+
+  if (!name) {
+
+    alert("Please enter a phone name.");
+
+    return;
+  }
+
+  if (phones.length >= 5) {
+
+    alert("Demo limit: 5 phones.");
+
+    return;
+  }
+
+  phones.push({
+
+    id: Date.now().toString(),
+
+    name: name,
+
+    running: false
+
+  });
+
+  input.value = "";
+
+  closeModal();
+
+  save();
+}
+
+render();
+
+</script>
+
+</body>
+</html>
+
